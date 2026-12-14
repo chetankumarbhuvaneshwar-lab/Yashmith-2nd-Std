@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Learn & Play – Class 2</title>
+<meta name="description" content="A playful learning website for Class 2 (ICSE) – English, Maths, EVS, Hindi, Kannada, Computer, GK and Art.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐘</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/700.css">
+<style>
+:root{
+  --ink:#2b2d42; --bg1:#fff6d6; --bg2:#d6f5ff; --card:#ffffff;
+  --good:#2ec27e; --bad:#ff5d73; --sun:#ffc93c; --shadow:0 6px 0 rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Baloo 2","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky span{position:absolute;font-size:42px;opacity:.35;animation:float 18s linear infinite}
+@keyframes float{from{transform:translateX(-120px)}to{transform:translateX(110vw)}}
+
+header{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+  padding:10px 16px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
+  box-shadow:0 2px 10px rgba(0,0,0,.06)
+}
+.logo{font-size:26px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;flex:1;min-width:0}
+.logo small{font-size:14px;font-weight:400;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{background:var(--sun);border-radius:999px;padding:4px 14px;font-weight:700;font-size:20px;box-shadow:var(--shadow);white-space:nowrap}
+.iconbtn{background:#fff;border-radius:14px;font-size:22px;width:46px;height:46px;box-shadow:var(--shadow)}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:18px 16px 80px}
+
+.hello{display:flex;align-items:center;gap:14px;background:#fff;border-radius:28px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:20px}
+.mascot{font-size:64px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.hello h1{margin:0;font-size:28px;line-height:1.1}
+.hello p{margin:4px 0 0;font-size:18px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.badge{font-size:15px;background:#f1f3ff;border-radius:999px;padding:2px 10px}
+.badge.off{opacity:.35;filter:grayscale(1)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.subj{
+  border-radius:26px;padding:18px 10px;text-align:center;color:#fff;box-shadow:var(--shadow);
+  transition:transform .15s;font-size:22px;font-weight:700;position:relative
+}
+.subj:hover,.subj:focus{transform:translateY(-4px) rotate(-1deg)}
+.subj .em{font-size:56px;display:block;line-height:1.1}
+.subj small{display:block;font-weight:400;font-size:14px;opacity:.95}
+.random{margin:22px auto 0;display:block;background:#7b61ff;color:#fff;font-size:22px;padding:12px 26px;border-radius:999px;box-shadow:var(--shadow)}
+
+.titlebar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.back{background:#fff;border-radius:16px;font-size:20px;padding:8px 16px;box-shadow:var(--shadow);font-weight:700}
+.titlebar h2{margin:0;font-size:30px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.topic{background:#fff;border-radius:22px;padding:14px;text-align:left;box-shadow:var(--shadow);font-size:19px;display:flex;gap:12px;align-items:center;border:4px solid transparent}
+.topic:hover{border-color:var(--c)}
+.topic .em{font-size:40px}
+.topic b{display:block;line-height:1.15}
+.topic small{opacity:.7;font-size:14px}
+.done-tick{margin-left:auto;font-size:20px}
+
+.stage{background:#fff;border-radius:30px;padding:20px;box-shadow:var(--shadow);text-align:center;min-height:360px}
+.progress{height:14px;background:#eef;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress div{height:100%;background:linear-gradient(90deg,#ffc93c,#ff7b54);transition:width .3s}
+.q{font-size:28px;font-weight:700;margin:8px 0 6px;line-height:1.25}
+.big{font-size:72px;line-height:1.1;margin:6px 0;word-break:break-word}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+.opt{background:#f1f3ff;border-radius:20px;font-size:26px;padding:14px 10px;box-shadow:var(--shadow);font-weight:700;min-height:64px;transition:transform .1s}
+.opt:active{transform:scale(.96)}
+.opt.good{background:var(--good);color:#fff}
+.opt.bad{background:var(--bad);color:#fff;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.speak{background:#ffe3ec;border-radius:999px;padding:6px 16px;font-size:18px;margin-top:6px}
+.cheer{font-size:24px;height:34px;margin-top:10px;font-weight:700}
+.vert{display:inline-block;font-family:"Courier New",monospace;font-size:44px;text-align:right;line-height:1.15;padding:6px 18px;background:#fffbe8;border-radius:16px}
+.vert .line{border-top:4px solid var(--ink)}
+.emogrid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:40px;max-width:520px;margin:0 auto}
+.clock{width:210px;height:210px}
+.coin,.note{display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin:5px;box-shadow:var(--shadow)}
+.coin{width:66px;height:66px;border-radius:50%;background:radial-gradient(#ffe48a,#e0a800);border:3px solid #b88a00;font-size:20px}
+.note{width:120px;height:58px;border-radius:8px;font-size:22px;border:3px dashed rgba(0,0,0,.2)}
+.n10{background:#e9c79e}.n20{background:#cfe58f}.n50{background:#8fe3e0}
+
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;max-width:620px;margin:10px auto}
+.match button{background:#f1f3ff;border-radius:18px;font-size:24px;padding:12px;box-shadow:var(--shadow);font-weight:700;min-height:60px}
+.match button.sel{outline:5px solid var(--sun)}
+.match button.ok{background:var(--good);color:#fff;pointer-events:none}
+.match button.no{background:var(--bad);color:#fff;animation:shake .4s}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:10px}
+.lcard{background:#fff7e0;border-radius:18px;padding:8px 4px;box-shadow:var(--shadow);font-size:44px;font-weight:700}
+.lcard small{display:block;font-size:15px;font-weight:400}
+.lcard:active,.lcard.pop{transform:scale(1.15);background:#ffd36b}
+.spell-slots{display:flex;justify-content:center;gap:8px;margin:14px 0}
+.slot{width:56px;height:64px;border-bottom:5px solid var(--ink);font-size:42px;font-weight:700}
+.tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.tile{width:62px;height:62px;border-radius:16px;background:#7b61ff;color:#fff;font-size:34px;font-weight:700;box-shadow:var(--shadow)}
+.tile.used{visibility:hidden}
+.tile.bad{background:var(--bad);animation:shake .4s}
+
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin:12px auto}
+.mcard{aspect-ratio:1;border-radius:18px;font-size:44px;background:#7b61ff;color:transparent;box-shadow:var(--shadow);transition:transform .25s}
+.mcard.open,.mcard.ok{background:#fff3c4;color:inherit;transform:rotateY(180deg)}
+.mcard.ok{background:#c8f7dc}
+.mcard span{display:inline-block;transform:rotateY(180deg)}
+
+.drawbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.sw{width:40px;height:40px;border-radius:50%;box-shadow:var(--shadow);border:3px solid #fff}
+.sw.on{outline:4px solid var(--ink)}
+.tool{background:#f1f3ff;border-radius:14px;padding:6px 12px;font-size:18px;box-shadow:var(--shadow)}
+canvas#pad{width:100%;height:60vh;max-height:520px;background:#fff;border-radius:20px;border:4px dashed #ddd;touch-action:none}
+
+.endcard .big{font-size:90px}
+.endcard h3{font-size:34px;margin:6px 0}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{background:#ff7b54;color:#fff;border-radius:999px;font-size:22px;padding:10px 24px;box-shadow:var(--shadow);font-weight:700}
+.btn.alt{background:#4cc9f0}
+
+.modal{position:fixed;inset:0;background:rgba(43,45,66,.5);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal .box{background:#fff;border-radius:28px;padding:24px;text-align:center;max-width:380px;width:100%}
+.modal input{font-family:inherit;font-size:26px;padding:8px 14px;border-radius:16px;border:3px solid #ddd;width:100%;text-align:center;margin:12px 0}
+.confetti{position:fixed;top:-50px;font-size:30px;z-index:30;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+footer{position:relative;z-index:1;text-align:center;font-size:14px;opacity:.7;padding:0 16px 24px}
+@media(max-width:520px){.q{font-size:23px}.big{font-size:58px}.opt{font-size:22px}.hello h1{font-size:23px}.logo small{display:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span style="top:12%;animation-delay:-3s">☁️</span><span style="top:40%;animation-delay:-11s;animation-duration:26s">☁️</span><span style="top:70%;animation-delay:-7s;animation-duration:22s">🎈</span></div>
+
+<header>
+  <div class="logo" onclick="go('#/')">🐘 Learn &amp; Play <small>Class 2 · ICSE</small></div>
+  <span class="pill" id="stars" title="Stars earned">⭐ 0</span>
+  <button class="iconbtn" id="soundBtn" title="Sound on/off" onclick="toggleSound()">🔊</button>
+</header>
+
+<main id="app"></main>
+<footer>Made with ❤️ for little learners · Parents: edit the <b>CONTENT</b> section in <code>index.html</code> to match your child's school books.</footer>
+
+<script>
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function withWrongs(ans, wrongs){ const u=[...new Set(wrongs.map(String))].filter(w=>w!==String(ans)); return shuffle([ans, ...shuffle(u).slice(0,3)]); }
+function numOpts(ans, d=3, min=0){
+  const s=new Set([ans]); let t=0;
+  while(s.size<4 && t++<60){ const v=ans+rnd(-d,d); if(v>=min) s.add(v); }
+  let k=1; while(s.size<4) s.add(ans+d+k++);
+  return shuffle([...s]);
+}
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function words(n){
+  if(n<20) return ONES[n];
+  if(n<100) return TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');
+  return ONES[Math.floor(n/100)]+' hundred'+(n%100?' and '+words(n%100):'');
+}
+
+/* ---------- storage (safe) ---------- */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem('lp_'+k); return v==null?d:JSON.parse(v);}catch(e){return d} },
+  set(k,v){ try{ localStorage.setItem('lp_'+k,JSON.stringify(v)); }catch(e){} }
+};
+let stars = store.get('stars',0), soundOn = store.get('sound',true), done = store.get('done',{});
+function addStars(n){ stars+=n; store.set('stars',stars); $('#stars').textContent='⭐ '+stars; }
+
+/* ---------- sound & speech ---------- */
+let actx;
+function beep(good){
+  if(!soundOn) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const notes = good ? [523,659,784] : [300,220];
+    notes.forEach((f,i)=>{
+      const o=actx.createOscillator(), g=actx.createGain();
+      o.type = good?'triangle':'sawtooth'; o.frequency.value=f;
+      g.gain.setValueAtTime(.18, actx.currentTime+i*.09);
+      g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+i*.09+.18);
+      o.connect(g).connect(actx.destination); o.start(actx.currentTime+i*.09); o.stop(actx.currentTime+i*.09+.2);
+    });
+  }catch(e){}
+}
+function speak(text, lang='en-IN'){
+  if(!soundOn || !text || !('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,' ').replace(/_+/g,' blank '));
+    u.lang=lang; u.rate=.85; u.pitch=1.15;
+    const v = speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase())
+           || speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));
+    if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function toggleSound(){ soundOn=!soundOn; store.set('sound',soundOn); $('#soundBtn').textContent=soundOn?'🔊':'🔇'; if(!soundOn&&window.speechSynthesis) speechSynthesis.cancel(); }
+function confetti(){
+  const e=['🎉','⭐','🎈','🌟','🍬','💖','🦋'];
+  for(let i=0;i<36;i++){ const s=document.createElement('span'); s.className='confetti'; s.textContent=pick(e);
+    s.style.left=Math.random()*100+'vw'; s.style.animationDelay=Math.random()*.8+'s'; document.body.appendChild(s); setTimeout(()=>s.remove(),3400); }
+}
+const CHEERS=['Super! 🌟','Well done! 👏','Shabash! 🎉','Awesome! 🚀','You are a star! ⭐','Great job! 💪','Wonderful! 🌈','Correct! 😃'];
+const TRY=['Try again! 🙂','Almost! Think again 🤔','Oops! One more try 💪'];
+
+/* =========================================================
+   CONTENT  ✏️  (Parents/teachers: edit freely!)
+   Quiz rows:  [question, correctAnswer, [wrong options], bigEmoji]
+   ========================================================= */
+
+/* ---------- MATHS generators ---------- */
+const M = {
+  count(){ const e=pick(['🍎','⭐','🐟','🌸','🚗','🎈','🐥','🍌','⚽','🦋']); const n=rnd(5,20);
+    return {q:`How many ${e} can you count?`, html:`<div class="emogrid">${e.repeat(n)}</div>`, a:n, opts:numOpts(n,3,1)}; },
+  beforeAfter(){ const n=rnd(11,998), t=rnd(0,2);
+    if(t===0) return {q:`What comes just AFTER ${n}?`, a:n+1, opts:numOpts(n+1,3)};
+    if(t===1) return {q:`What comes just BEFORE ${n}?`, a:n-1, opts:numOpts(n-1,3)};
+    return {q:`What comes BETWEEN ${n-1} and ${n+1}?`, a:n, opts:numOpts(n,3)}; },
+  placeValue(){ const n=rnd(101,999), d=String(n), p=rnd(0,2), names=['hundreds','tens','ones'];
+    if(Math.random()<.5) return {q:`In <b>${n}</b>, which digit is in the <u>${names[p]}</u> place?`, a:+d[p], opts:withWrongs(+d[p],[0,1,2,3,4,5,6,7,8,9])};
+    const val = +d[p]*[100,10,1][p]; if(val===0) return M.placeValue();
+    const dg=+d[p]; return {q:`What is the place value of <b>${dg}</b> in <b>${n}</b>?`, a:val, opts:withWrongs(val,[dg,dg*10,dg*100,dg*1000].filter(v=>v!==val))}; },
+  compare(){ let a=rnd(10,999), b=Math.random()<.15?a:rnd(10,999);
+    const ans = a>b?'>':a<b?'<':'=';
+    return {q:`Which sign goes in the box? 🐊<br><span style="font-size:44px">${a} ⬜ ${b}</span>`, a:ans, opts:['<','>','='], fixed:true}; },
+  names(){ const n=rnd(11,100); return {q:`How do we write <b>${n}</b> in words?`, a:words(n), opts:withWrongs(words(n),[words(n+1),words(n>20?n-10:n+10),words(Math.min(100,n+10)),words(n-1)]), small:true}; },
+  add(){ let a=rnd(15,89), b=rnd(11,89); if(Math.random()<.35){a=rnd(100,800);b=rnd(10,99);}
+    return {q:`Add the numbers ➕`, html:vert(a,b,'+'), a:a+b, opts:numOpts(a+b,10)}; },
+  sub(){ let a=rnd(30,99), b=rnd(11,a-5); if(Math.random()<.35){a=rnd(200,999);b=rnd(20,199);}
+    return {q:`Subtract the numbers ➖`, html:vert(a,b,'−'), a:a-b, opts:numOpts(a-b,10)}; },
+  tables(){ const a=rnd(2,10), b=rnd(1,10); return {q:`${a} × ${b} = ?`, say:`${a} times ${b}`, a:a*b, opts:numOpts(a*b, a, 0)}; },
+  share(){ const k=rnd(2,5), each=rnd(2,6), tot=k*each, thing=pick(['🍬 sweets','🍪 cookies','🖍️ crayons','🍌 bananas']);
+    return {q:`${tot} ${thing} are shared equally among ${k} friends. How many does each friend get?`, a:each, opts:numOpts(each,2,1)}; },
+  pattern(){ const step=pick([2,3,4,5,10]), start=rnd(1,30), seq=[0,1,2,3,4].map(i=>start+i*step), hole=rnd(1,4);
+    return {q:`What number is missing?`, html:`<div class="big" style="font-size:42px">${seq.map((v,i)=>i===hole?'❓':v).join(' , ')}</div>`, a:seq[hole], opts:numOpts(seq[hole],step,0)}; },
+  oddEven(){ const n=rnd(1,99); return {q:`Is <b>${n}</b> odd or even?`, a:n%2?'Odd':'Even', opts:['Odd','Even'], fixed:true}; },
+  story(){ const nm=pick(['Riya','Aarav','Ananya','Kabir','Diya','Vihaan','Meera','Arjun']), t=rnd(0,2);
+    const a=rnd(12,45), b=rnd(5,30);
+    if(t===0) return {q:`${nm} has ${a} marbles. ${nm} gets ${b} more. How many marbles now? 🔵`, a:a+b, opts:numOpts(a+b,5)};
+    if(t===1) return {q:`${nm} had ${a+b} balloons. ${b} flew away. How many are left? 🎈`, a:a, opts:numOpts(a,5)};
+    const k=rnd(2,5), p=rnd(2,9); return {q:`There are ${k} bags. Each bag has ${p} apples. How many apples in all? 🍎`, a:k*p, opts:numOpts(k*p,4)}; },
+  clock(){ const h=rnd(1,12), m=pick([0,15,30,45]), ans=timeLabel(h,m);
+    const c=new Set([ans]); [[h,(m+15)%60],[h,(m+30)%60],[h%12+1,m],[(h+10)%12+1,m]].forEach(([H,MM])=>c.add(timeLabel(H,MM)));
+    return {q:`What time is it? ⏰`, html:clockSVG(h,m), a:ans, opts:withWrongs(ans,[...c])}; },
+  money(){ const items=[]; let tot=0, n=rnd(2,5);
+    for(let i=0;i<n;i++){ const v=pick([1,2,5,10,10,20,50]); items.push(v); tot+=v; }
+    items.sort((a,b)=>b-a);
+    const html='<div>'+items.map(v=> (v>=20||(v===10&&Math.random()<.5)) ? `<span class="note n${v}">₹${v}</span>` : `<span class="coin">₹${v}</span>`).join('')+'</div>';
+    return {q:`How much money is here? 💰`, html, a:'₹'+tot, opts:numOpts(tot,5,1).map(v=>'₹'+v)}; },
+  calendar(){ const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const t=rnd(0,3);
+    if(t===0){const i=rnd(0,6); return {q:`Which day comes after <b>${D[i]}</b>?`, a:D[(i+1)%7], opts:withWrongs(D[(i+1)%7],D), small:true};}
+    if(t===1){const i=rnd(0,6); return {q:`Which day comes before <b>${D[i]}</b>?`, a:D[(i+6)%7], opts:withWrongs(D[(i+6)%7],D), small:true};}
+    if(t===2){const i=rnd(0,11); return {q:`Which month comes after <b>${MO[i]}</b>?`, a:MO[(i+1)%12], opts:withWrongs(MO[(i+1)%12],MO), small:true};}
+    return pick([{q:'How many days are there in a week?',a:7,opts:[5,7,10,12]},{q:'How many months are there in a year?',a:12,opts:[7,10,12,30]},{q:'Which is the first month of the year?',a:'January',opts:['March','January','December','June'],small:true},{q:'Which is the last month of the year?',a:'December',opts:['December','October','January','May'],small:true}]); }
+};
+function vert(a,b,op){ const w=Math.max(String(a).length,String(b).length)+1;
+  const pad=s=>String(s).padStart(w,' ');
+  return `<div class="vert">${pad(a)}<br>${op}${pad(b).slice(1)}<div class="line">&nbsp;?</div></div>`; }
+function timeLabel(h,m){ const nh=h%12+1; if(m===0) return `${h} o'clock`; if(m===15) return `quarter past ${h}`; if(m===30) return `half past ${h}`; return `quarter to ${nh}`; }
+function clockSVG(h,m){
+  const hr=((h%12)+m/60)*30*Math.PI/180, mn=m*6*Math.PI/180; let t='';
+  for(let i=1;i<=12;i++){const a=i*30*Math.PI/180; t+=`<text x="${(100+74*Math.sin(a)).toFixed(1)}" y="${(100-74*Math.cos(a)+7).toFixed(1)}" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2d42">${i}</text>`;}
+  return `<svg viewBox="0 0 200 200" class="clock"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#ff7b54" stroke-width="8"/>${t}
+  <line x1="100" y1="100" x2="${100+44*Math.sin(hr)}" y2="${100-44*Math.cos(hr)}" stroke="#2d3a8c" stroke-width="8" stroke-linecap="round"/>
+  <line x1="100" y1="100" x2="${100+66*Math.sin(mn)}" y2="${100-66*Math.cos(mn)}" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="7" fill="#2b2d42"/></svg>`;
+}
+
+/* ---------- ENGLISH generator ---------- */
+const AAN = ['apple','egg','ice-cream','owl','umbrella','orange','elephant','ant','ink pot','eagle','boy','cat','dog','ball','kite','tree','mango','pen','fish','book','girl','zebra','rabbit'];
+function aOrAn(){ const w=pick(AAN); const ans='aeiou'.includes(w[0])?'an':'a'; return {q:`Fill in: ___ ${w}`, say:`blank ${w}`, a:ans, opts:['a','an'], fixed:true}; }
+
+/* ---------- SUBJECTS ---------- */
+const SUBJECTS = [
+{ id:'english', name:'English', emoji:'📖', color:'#ff7b54', tag:'Words & grammar', lang:'en-IN', topics:[
+  {t:'Naming Words', e:'🏷️', type:'quiz', qs:[
+    ['Which one is a naming word (noun)?','teacher',['run','happy','quickly'],'🧑‍🏫'],
+    ['Which one is a naming word?','mango',['eat','sweet','yellow'],'🥭'],
+    ['Which one is a naming word?','school',['go','big','fast'],'🏫'],
+    ['Which one is a naming word?','pencil',['write','long','sharp'],'✏️'],
+    ['Which one is a naming word?','elephant',['walk','grey','huge'],'🐘'],
+    ['Find the special name (proper noun):','Bengaluru',['city','road','park'],'🏙️'],
+    ['Find the special name (proper noun):','Riya',['girl','sister','friend'],'👧'],
+    ['Find the special name (proper noun):','Ganga',['river','water','boat'],'🌊'],
+    ['Find the naming word: "The cat drinks milk."','cat',['drinks','the','sleeps']],
+    ['Find the naming word: "The bird can fly."','bird',['can','fly','the']]]},
+  {t:'Action Words', e:'🏃', type:'quiz', qs:[
+    ['Which one is an action (doing) word?','jump',['chair','red','tall'],'🤸'],
+    ['Which one is an action word?','swim',['fish','blue','pond'],'🏊'],
+    ['The bird ___ in the sky.','flies',['sits','eats','reads'],'🐦'],
+    ['The baby ___ milk.','drinks',['writes','flies','sings'],'🍼'],
+    ['We ___ with a pen.','write',['eat','jump','sleep'],'🖊️'],
+    ['The dog ___ loudly.','barks',['moos','quacks','roars'],'🐕'],
+    ['I ___ my teeth every morning.','brush',['kick','read','throw'],'🪥'],
+    ['The cow ___ grass.','eats',['drinks','plays','writes'],'🐄']]},
+  {t:'Describing Words', e:'🌈', type:'quiz', qs:[
+    ['Pick the describing word: "a red ball"','red',['a','ball','the'],'🔴'],
+    ['Pick the describing word: "a tall tree"','tall',['tree','a','grows'],'🌳'],
+    ['The sun is ___.','hot',['cold','wet','sad'],'☀️'],
+    ['Ice is ___.','cold',['hot','loud','hard-working'],'🧊'],
+    ['An elephant is ___.','big',['tiny','thin','small'],'🐘'],
+    ['Sugar tastes ___.','sweet',['sour','bitter','salty'],'🍬'],
+    ['A lemon tastes ___.','sour',['sweet','spicy','bitter'],'🍋'],
+    ['A rabbit has ___ ears.','long',['short','square','no'],'🐇']]},
+  {t:'Opposites', e:'↔️', type:'match', pairs:[['big','small'],['hot','cold'],['up','down'],['happy','sad'],['day','night'],['fast','slow'],['tall','short'],['open','close'],['in','out'],['full','empty'],['old','new'],['wet','dry']]},
+  {t:'One & Many', e:'🐑', type:'quiz', qs:[
+    ['One cat, many ___','cats',['cates','caties','cat'],'🐈'],
+    ['One box, many ___','boxes',['boxs','boxies','box'],'📦'],
+    ['One baby, many ___','babies',['babys','babyes','baby'],'👶'],
+    ['One child, many ___','children',['childs','childes','childrens'],'🧒'],
+    ['One mouse, many ___','mice',['mouses','mices','mouse'],'🐭'],
+    ['One leaf, many ___','leaves',['leafs','leafes','leaf'],'🍃'],
+    ['One man, many ___','men',['mans','mens','manes'],'👨'],
+    ['One tooth, many ___','teeth',['tooths','teeths','toothes'],'🦷'],
+    ['One foot, many ___','feet',['foots','feets','footes'],'🦶'],
+    ['One bus, many ___','buses',['buss','busies','bus'],'🚌'],
+    ['One bench, many ___','benches',['benchs','benchies','bench'],'🪑']]},
+  {t:'A or An?', e:'🅰️', type:'gen', gen:aOrAn},
+  {t:'Rhyming Words', e:'🎵', type:'match', pairs:[['cat','hat'],['sun','fun'],['ball','tall'],['star','car'],['cake','lake'],['bee','tree'],['fox','box'],['ring','king'],['moon','spoon'],['bed','red']]},
+  {t:'Is, Am, Are', e:'🧩', type:'quiz', qs:[
+    ['I ___ a good girl.','am',['is','are']],['She ___ my friend.','is',['am','are']],['They ___ playing.','are',['is','am']],
+    ['The dog ___ barking.','is',['am','are']],['We ___ in Class 2.','are',['is','am']],['I ___ happy today.','am',['is','are']],
+    ['The flowers ___ pretty.','are',['is','am']],['It ___ raining.','is',['am','are']]]},
+  {t:'He, She, It, They', e:'👫', type:'quiz', qs:[
+    ['Ravi is a boy. ___ likes cricket.','He',['She','It','They'],'👦'],['Meena is a girl. ___ sings well.','She',['He','It','They'],'👧'],
+    ['The kite is red. ___ is flying.','It',['He','She','They'],'🪁'],['Asha and Ali are friends. ___ play together.','They',['He','She','It'],'👫'],
+    ['My mother cooks food. ___ is kind.','She',['He','It','They'],'👩'],['The puppy is small. ___ is cute.','It',['He','She','They'],'🐶']]},
+  {t:'Spell It!', e:'🔤', type:'spell', words:[['CAT','🐈'],['DOG','🐕'],['SUN','☀️'],['BALL','⚽'],['FISH','🐟'],['TREE','🌳'],['STAR','⭐'],['CAKE','🍰'],['FROG','🐸'],['DUCK','🦆'],['BOOK','📖'],['MOON','🌙'],['BUS','🚌'],['KITE','🪁'],['HAT','🎩'],['EGG','🥚']]},
+]},
+
+{ id:'maths', name:'Maths', emoji:'🔢', color:'#4361ee', tag:'Numbers & fun', lang:'en-IN', topics:[
+  {t:'Count & Tell', e:'🍎', type:'gen', gen:M.count},
+  {t:'Before, After, Between', e:'🔜', type:'gen', gen:M.beforeAfter},
+  {t:'Place Value (H T O)', e:'🏠', type:'gen', gen:M.placeValue},
+  {t:'Bigger or Smaller', e:'🐊', type:'gen', gen:M.compare},
+  {t:'Number Names', e:'✍️', type:'gen', gen:M.names},
+  {t:'Addition', e:'➕', type:'gen', gen:M.add},
+  {t:'Subtraction', e:'➖', type:'gen', gen:M.sub},
+  {t:'Times Tables', e:'✖️', type:'gen', gen:M.tables},
+  {t:'Sharing Equally', e:'🍬', type:'gen', gen:M.share},
+  {t:'Number Patterns', e:'🔁', type:'gen', gen:M.pattern},
+  {t:'Odd or Even', e:'⚖️', type:'gen', gen:M.oddEven},
+  {t:'Story Sums', e:'📚', type:'gen', gen:M.story},
+  {t:'Tell the Time', e:'⏰', type:'gen', gen:M.clock},
+  {t:'Money (₹)', e:'💰', type:'gen', gen:M.money},
+  {t:'Days & Months', e:'📅', type:'gen', gen:M.calendar},
+  {t:'Shapes', e:'🔺', type:'quiz', qs:[
+    ['How many sides does a triangle have?','3',['4','5','0'],'🔺'],['How many sides does a square have?','4',['3','5','6'],'🟥'],
+    ['A ball looks like a…','sphere',['cube','cone','cylinder'],'⚽'],['A dice looks like a…','cube',['sphere','cone','cylinder'],'🎲'],
+    ['An ice-cream cone looks like a…','cone',['cube','sphere','cuboid'],'🍦'],['Which shape has no corners?','circle',['square','triangle','rectangle'],'⭕'],
+    ['A brick looks like a…','cuboid',['sphere','cone','circle'],'🧱'],['A can of juice looks like a…','cylinder',['cube','cone','sphere'],'🥫'],
+    ['How many corners does a rectangle have?','4',['3','2','5'],'▭']]},
+  {t:'Measuring', e:'📏', type:'quiz', qs:[
+    ['Which is heavier?','🐘 Elephant',['🐭 Mouse','🪶 Feather','🍎 Apple']],['Which is lighter?','🪶 Feather',['🧱 Brick','📚 Books','🍉 Watermelon']],
+    ['We measure length in…','centimetres (cm)',['kilograms (kg)','litres (L)','rupees (₹)'],'📏'],['We measure weight in…','kilograms (kg)',['centimetres (cm)','litres (L)','hours'],'⚖️'],
+    ['We measure milk or water in…','litres (L)',['kilograms (kg)','metres (m)','rupees (₹)'],'🥛'],['Which holds more water?','🪣 Bucket',['🥄 Spoon','☕ Cup','🍶 Small bottle']],
+    ['Which is longer?','🚂 Train',['✏️ Pencil','🐜 Ant','🔑 Key']],['1 metre = ___ centimetres','100',['10','1000','50']]]},
+]},
+
+{ id:'evs', name:'EVS', emoji:'🌍', color:'#2ec27e', tag:'Me & my world', lang:'en-IN', topics:[
+  {t:'My Body', e:'🧍', type:'quiz', qs:[
+    ['We see with our ___','eyes',['ears','nose','hands'],'👀'],['We hear with our ___','ears',['eyes','tongue','legs'],'👂'],
+    ['We smell with our ___','nose',['eyes','ears','hands'],'👃'],['We taste with our ___','tongue',['nose','ears','hair'],'👅'],
+    ['We touch and feel with our ___','skin',['hair','teeth','eyes'],'✋'],['Which part pumps blood?','heart',['lungs','stomach','brain'],'❤️'],
+    ['We breathe with our ___','lungs',['heart','bones','stomach'],'🫁'],['How many sense organs do we have?','5',['3','4','10'],'🖐️'],
+    ['Which part helps us think?','brain',['heart','knee','elbow'],'🧠']]},
+  {t:'Healthy or Junk?', e:'🥗', type:'sort', bins:['💪 Healthy','🚫 Junk'], items:[['🍎 Apple',0],['🥕 Carrot',0],['🥛 Milk',0],['🍟 Fries',1],['🍭 Lollipop',1],['🥦 Broccoli',0],['🍔 Burger',1],['🍌 Banana',0],['🥤 Cola',1],['🍚 Dal-Rice',0],['🍩 Doughnut',1],['🥚 Egg',0],['🍬 Candy',1],['🥗 Salad',0]]},
+  {t:'Living or Non-living', e:'🌱', type:'sort', bins:['🌱 Living','🪨 Non-living'], items:[['🐶 Dog',0],['🌳 Tree',0],['🪨 Stone',1],['🚗 Car',1],['🐦 Bird',0],['📚 Book',1],['🌻 Sunflower',0],['🪑 Chair',1],['🐟 Fish',0],['⚽ Ball',1],['👧 Girl',0],['📱 Phone',1]]},
+  {t:'Plants Around Us', e:'🌿', type:'quiz', qs:[
+    ['Which part of the plant is under the soil?','root',['leaf','flower','fruit'],'🌱'],['Which part makes food for the plant?','leaf',['root','stem','seed'],'🍃'],
+    ['Plants need sunlight, air and ___','water',['milk','juice','sand'],'💧'],['A big strong plant with a thick trunk is a…','tree',['herb','creeper','grass'],'🌳'],
+    ['A money plant that climbs is a…','creeper',['tree','shrub','herb'],'🪴'],['Which part holds the plant up?','stem',['flower','leaf','root'],'🌿'],
+    ['A new plant grows from a…','seed',['stone','leaf','petal'],'🌰'],['Which tree gives us coconuts?','coconut palm',['mango','neem','banyan'],'🥥']]},
+  {t:'Animal Homes', e:'🏡', type:'match', pairs:[['🦁 Lion','den'],['🐦 Bird','nest'],['🐕 Dog','kennel'],['🐎 Horse','stable'],['🐄 Cow','shed'],['🐝 Bee','hive'],['🕷️ Spider','web'],['🐇 Rabbit','burrow'],['🐔 Hen','coop'],['🐟 Fish','water']]},
+  {t:'Baby Animals', e:'🐣', type:'match', pairs:[['🐈 Cat','kitten'],['🐕 Dog','puppy'],['🐄 Cow','calf'],['🐔 Hen','chick'],['🐎 Horse','foal'],['🐑 Sheep','lamb'],['🐸 Frog','tadpole'],['🦆 Duck','duckling'],['🐐 Goat','kid'],['🦁 Lion','cub']]},
+  {t:'Transport', e:'🚦', type:'sort', bins:['🛣️ Land','🌊 Water','☁️ Air'], items:[['🚌 Bus',0],['🚢 Ship',1],['✈️ Aeroplane',2],['🚲 Bicycle',0],['⛵ Sailboat',1],['🚁 Helicopter',2],['🚂 Train',0],['🛺 Auto-rickshaw',0],['🚤 Speedboat',1],['🎈 Hot-air balloon',2],['🚇 Metro',0],['🛶 Canoe',1]]},
+  {t:'Community Helpers', e:'👩‍⚕️', type:'quiz', qs:[
+    ['Who treats us when we are sick?','doctor',['farmer','postman','tailor'],'👩‍⚕️'],['Who grows food for us?','farmer',['pilot','barber','cobbler'],'👨‍🌾'],
+    ['Who brings our letters?','postman',['police','chef','driver'],'📮'],['Who stitches our clothes?','tailor',['carpenter','cobbler','baker'],'🧵'],
+    ['Who mends our shoes?','cobbler',['tailor','barber','nurse'],'👞'],['Who makes furniture from wood?','carpenter',['potter','farmer','postman'],'🪚'],
+    ['Who puts out fires?','firefighter',['teacher','chef','pilot'],'🚒'],['Who keeps us safe and helps with traffic?','police',['baker','doctor','farmer'],'👮'],
+    ['Who flies an aeroplane?','pilot',['driver','sailor','cobbler'],'👩‍✈️']]},
+  {t:'Water, Air & Weather', e:'🌦️', type:'quiz', qs:[
+    ['We should drink water that is…','clean',['dirty','muddy','salty'],'💧'],['Moving air is called…','wind',['rain','cloud','fog'],'🌬️'],
+    ['In which season do we use umbrellas most?','rainy season',['summer','winter','spring'],'☔'],['In which season do we wear woollen clothes?','winter',['summer','rainy season','spring'],'🧣'],
+    ['Water falls from clouds as…','rain',['snowman','wind','sand'],'🌧️'],['Which is a way to save water?','close the tap',['leave tap open','waste water','play with hose'],'🚰'],
+    ['Trees give us fresh ___','air',['plastic','smoke','noise'],'🌳'],['What do we see in the sky after rain with sunshine?','rainbow',['star','moon','snow'],'🌈']]},
+  {t:'Good Habits & Safety', e:'🦺', type:'sort', bins:['👍 Good','👎 Not good'], items:[['🧼 Wash hands before eating',0],['🪥 Brush teeth twice',0],['🚸 Cross at zebra crossing',0],['🔥 Play with fire',1],['🗑️ Throw litter in dustbin',0],['🍬 Eat lots of sweets',1],['🚗 Wear seat belt',0],['🔌 Touch switches with wet hands',1],['😴 Sleep early',0],['🙅 Talk to strangers alone',1],['🛀 Bathe daily',0],['🏃 Run on the road',1]]},
+  {t:'Festivals of India', e:'🪔', type:'quiz', qs:[
+    ['The festival of lights is…','Diwali',['Holi','Onam','Pongal'],'🪔'],['The festival of colours is…','Holi',['Diwali','Eid','Christmas'],'🎨'],
+    ['Christmas is celebrated on…','25 December',['15 August','1 January','26 January'],'🎄'],['Karnataka Rajyotsava is on…','1 November',['2 October','14 November','25 December'],'💛❤️'],
+    ['Children\'s Day is on…','14 November',['5 September','26 January','2 October'],'🧒'],['On Eid people greet each other with…','Eid Mubarak',['Happy Diwali','Merry Christmas','Happy Pongal'],'🌙'],
+    ['Independence Day is on…','15 August',['26 January','2 October','1 May'],'🇮🇳'],['Kite flying is popular on…','Makar Sankranti',['Christmas','Diwali','Raksha Bandhan'],'🪁']]},
+]},
+
+{ id:'hindi', name:'Hindi', emoji:'🪷', color:'#f72585', tag:'हिंदी सीखें', lang:'hi-IN', topics:[
+  {t:'स्वर (Vowels)', e:'अ', type:'cards', cards:[['अ','a'],['आ','aa'],['इ','i'],['ई','ee'],['उ','u'],['ऊ','oo'],['ऋ','ri'],['ए','e'],['ऐ','ai'],['ओ','o'],['औ','au'],['अं','am'],['अः','ah']]},
+  {t:'व्यंजन (Consonants)', e:'क', type:'cards', cards:[['क','ka'],['ख','kha'],['ग','ga'],['घ','gha'],['च','cha'],['छ','chha'],['ज','ja'],['झ','jha'],['ट','ṭa'],['ठ','ṭha'],['ड','ḍa'],['ढ','ḍha'],['ण','ṇa'],['त','ta'],['थ','tha'],['द','da'],['ध','dha'],['न','na'],['प','pa'],['फ','pha'],['ब','ba'],['भ','bha'],['म','ma'],['य','ya'],['र','ra'],['ल','la'],['व','va'],['श','sha'],['ष','ṣha'],['स','sa'],['ह','ha'],['क्ष','ksha'],['त्र','tra'],['ज्ञ','gya']]},
+  {t:'चित्र पहचानो (Picture Words)', e:'🍎', type:'vocab', langName:'Hindi', list:[['🍎','सेब','apple'],['🥭','आम','mango'],['🐄','गाय','cow'],['🐟','मछली','fish'],['🌸','फूल','flower'],['🏠','घर','house'],['☀️','सूरज','sun'],['🌙','चाँद','moon'],['🐘','हाथी','elephant'],['🦁','शेर','lion'],['🐒','बंदर','monkey'],['🍌','केला','banana'],['🐕','कुत्ता','dog'],['🐈','बिल्ली','cat'],['🌳','पेड़','tree'],['💧','पानी','water'],['📖','किताब','book'],['🦚','मोर','peacock']]},
+  {t:'गिनती (Numbers 1–10)', e:'🔟', type:'match', pairs:[['1','एक'],['2','दो'],['3','तीन'],['4','चार'],['5','पाँच'],['6','छह'],['7','सात'],['8','आठ'],['9','नौ'],['10','दस']]},
+  {t:'रंग (Colours)', e:'🎨', type:'match', pairs:[['🔴 red','लाल'],['🔵 blue','नीला'],['🟡 yellow','पीला'],['🟢 green','हरा'],['⚫ black','काला'],['⚪ white','सफ़ेद'],['🟠 orange','नारंगी'],['🩷 pink','गुलाबी']]},
+  {t:'विलोम शब्द (Opposites)', e:'↔️', type:'match', pairs:[['दिन','रात'],['बड़ा','छोटा'],['ऊपर','नीचे'],['आना','जाना'],['सुख','दुख'],['अच्छा','बुरा'],['ठंडा','गरम'],['मोटा','पतला'],['अंदर','बाहर']]},
+  {t:'परिवार (Family)', e:'👨‍👩‍👧', type:'match', pairs:[['mother','माँ'],['father','पिता'],['brother','भाई'],['sister','बहन'],['grandfather','दादा'],['grandmother','दादी'],['uncle','चाचा'],['aunt','चाची']]},
+]},
+
+{ id:'kannada', name:'Kannada', emoji:'💛', color:'#e85d04', tag:'ಕನ್ನಡ ಕಲಿಯೋಣ', lang:'kn-IN', topics:[
+  {t:'ಸ್ವರಗಳು (Vowels)', e:'ಅ', type:'cards', cards:[['ಅ','a'],['ಆ','aa'],['ಇ','i'],['ಈ','ee'],['ಉ','u'],['ಊ','oo'],['ಋ','ru'],['ಎ','e'],['ಏ','ē'],['ಐ','ai'],['ಒ','o'],['ಓ','ō'],['ಔ','au'],['ಅಂ','am'],['ಅಃ','ah']]},
+  {t:'ವ್ಯಂಜನಗಳು (Consonants)', e:'ಕ', type:'cards', cards:[['ಕ','ka'],['ಖ','kha'],['ಗ','ga'],['ಘ','gha'],['ಙ','ṅa'],['ಚ','cha'],['ಛ','chha'],['ಜ','ja'],['ಝ','jha'],['ಞ','ña'],['ಟ','ṭa'],['ಠ','ṭha'],['ಡ','ḍa'],['ಢ','ḍha'],['ಣ','ṇa'],['ತ','ta'],['ಥ','tha'],['ದ','da'],['ಧ','dha'],['ನ','na'],['ಪ','pa'],['ಫ','pha'],['ಬ','ba'],['ಭ','bha'],['ಮ','ma'],['ಯ','ya'],['ರ','ra'],['ಲ','la'],['ವ','va'],['ಶ','sha'],['ಷ','ṣha'],['ಸ','sa'],['ಹ','ha'],['ಳ','ḷa']]},
+  {t:'ಚಿತ್ರ ಪದಗಳು (Picture Words)', e:'🥭', type:'vocab', langName:'Kannada', list:[['🍎','ಸೇಬು','apple'],['🥭','ಮಾವು','mango'],['🐄','ಹಸು','cow'],['🐟','ಮೀನು','fish'],['🌸','ಹೂವು','flower'],['🏠','ಮನೆ','house'],['☀️','ಸೂರ್ಯ','sun'],['🌙','ಚಂದ್ರ','moon'],['🐘','ಆನೆ','elephant'],['🦁','ಸಿಂಹ','lion'],['🐒','ಕೋತಿ','monkey'],['🍌','ಬಾಳೆಹಣ್ಣು','banana'],['🐕','ನಾಯಿ','dog'],['🐈','ಬೆಕ್ಕು','cat'],['🌳','ಮರ','tree'],['💧','ನೀರು','water'],['📖','ಪುಸ್ತಕ','book'],['🦚','ನವಿಲು','peacock']]},
+  {t:'ಅಂಕೆಗಳು (Numbers 1–10)', e:'೧', type:'match', pairs:[['1','ಒಂದು'],['2','ಎರಡು'],['3','ಮೂರು'],['4','ನಾಲ್ಕು'],['5','ಐದು'],['6','ಆರು'],['7','ಏಳು'],['8','ಎಂಟು'],['9','ಒಂಬತ್ತು'],['10','ಹತ್ತು']]},
+  {t:'ಕನ್ನಡ ಅಂಕಿಗಳು (Kannada Numerals)', e:'🔢', type:'match', pairs:[['1','೧'],['2','೨'],['3','೩'],['4','೪'],['5','೫'],['6','೬'],['7','೭'],['8','೮'],['9','೯'],['10','೧೦']]},
+  {t:'ಬಣ್ಣಗಳು (Colours)', e:'🎨', type:'match', pairs:[['🔴 red','ಕೆಂಪು'],['🟢 green','ಹಸಿರು'],['🟡 yellow','ಹಳದಿ'],['🔵 blue','ನೀಲಿ'],['⚫ black','ಕಪ್ಪು'],['⚪ white','ಬಿಳಿ'],['🟠 orange','ಕಿತ್ತಳೆ'],['🩷 pink','ಗುಲಾಬಿ']]},
+  {t:'ಕುಟುಂಬ (Family)', e:'👨‍👩‍👧', type:'match', pairs:[['mother','ಅಮ್ಮ'],['father','ಅಪ್ಪ'],['elder sister','ಅಕ್ಕ'],['elder brother','ಅಣ್ಣ'],['younger brother','ತಮ್ಮ'],['younger sister','ತಂಗಿ'],['grandfather','ಅಜ್ಜ'],['grandmother','ಅಜ್ಜಿ']]},
+]},
+
+{ id:'computer', name:'Computer', emoji:'💻', color:'#7209b7', tag:'My smart friend', lang:'en-IN', topics:[
+  {t:'Parts of a Computer', e:'🖥️', type:'match', pairs:[['🖥️ Monitor','shows pictures'],['⌨️ Keyboard','for typing'],['🖱️ Mouse','to point & click'],['🧠 CPU','brain of computer'],['🔊 Speakers','give sound'],['🖨️ Printer','prints on paper']]},
+  {t:'Computer Quiz', e:'💡', type:'quiz', qs:[
+    ['A computer is a…','machine',['animal','plant','toy car'],'💻'],['Which key makes a gap between words?','Space bar',['Enter','Shift','Caps Lock'],'⌨️'],
+    ['Which key takes us to the next line?','Enter',['Space bar','Delete','Tab'],'↩️'],['Which key erases the letter on the left?','Backspace',['Enter','Shift','Space bar'],'⬅️'],
+    ['A computer works with…','electricity',['water','petrol','sand'],'🔌'],['The mouse has a left button, a right button and a…','scroll wheel',['tail','keyboard','screen'],'🖱️'],
+    ['Which is used to draw on a computer?','Paint',['Printer','Speaker','Calculator'],'🎨'],['The screen of a computer is called a…','monitor',['mouse','CPU','printer'],'🖥️'],
+    ['A computer can do work very…','fast',['slowly','sleepily','badly'],'⚡']]},
+  {t:'Computer Lab Rules', e:'📏', type:'sort', bins:['✅ Do','❌ Don\'t'], items:[['🙌 Use clean, dry hands',0],['🍫 Eat near the computer',1],['🤫 Sit straight and quiet',0],['💦 Spill water on keyboard',1],['🔌 Pull wires',1],['🧑‍🏫 Follow teacher\'s steps',0],['👀 Sit at a safe distance from screen',0],['🔨 Bang the keyboard',1],['⏻ Shut down properly',0]]},
+  {t:'Find the Key', e:'🔡', type:'gen', gen:()=>{ const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''); const a=pick(L); return {q:'Find this letter on the keyboard! (or tap it)', html:`<div class="big" style="font-size:90px">${a}</div>`, a, opts:withWrongs(a,L), keyboard:true, say:a}; }},
+]},
+
+{ id:'gk', name:'GK', emoji:'🧠', color:'#00a6a6', tag:'Know India & Karnataka', lang:'en-IN', topics:[
+  {t:'Our India', e:'🇮🇳', type:'quiz', qs:[
+    ['Our National Bird is the…','peacock',['parrot','crow','sparrow'],'🦚'],['Our National Animal is the…','tiger',['lion','elephant','cow'],'🐅'],
+    ['Our National Flower is the…','lotus',['rose','sunflower','jasmine'],'🪷'],['Our National Fruit is the…','mango',['apple','banana','grapes'],'🥭'],
+    ['Our National Tree is the…','banyan',['neem','coconut','mango'],'🌳'],['How many colours are in our flag?','3',['2','4','5'],'🇮🇳'],
+    ['What is in the centre of our flag?','Ashoka Chakra',['sun','star','moon'],'☸️'],['Who wrote our National Anthem "Jana Gana Mana"?','Rabindranath Tagore',['Mahatma Gandhi','Jawaharlal Nehru','Subhas Chandra Bose']],
+    ['Who is called the Father of the Nation?','Mahatma Gandhi',['Bhagat Singh','Jawaharlal Nehru','Sardar Patel'],'👓'],['Our capital city is…','New Delhi',['Mumbai','Bengaluru','Kolkata'],'🏛️']]},
+  {t:'Karnataka & Bengaluru', e:'💛', type:'quiz', qs:[
+    ['The capital of Karnataka is…','Bengaluru',['Mysuru','Chennai','Hubballi'],'🏙️'],['The language of Karnataka is…','Kannada',['Tamil','Marathi','Telugu'],'🗣️'],
+    ['Bengaluru is called the ___ City.','Garden',['Pink','Golden','Desert'],'🌷'],['The famous flower show in Bengaluru is at…','Lalbagh',['Marina Beach','India Gate','Gateway of India'],'🌼'],
+    ['The big palace with lights in Mysuru is…','Mysore Palace',['Taj Mahal','Red Fort','Charminar'],'🏰'],['The state animal of Karnataka is the…','elephant',['tiger','deer','bear'],'🐘'],
+    ['Karnataka\'s big festival in Mysuru is…','Dasara',['Onam','Bihu','Lohri'],'🎪'],['The famous waterfall in Karnataka is…','Jog Falls',['Niagara Falls','Dudhsagar','Athirapally'],'🌊'],
+    ['The Karnataka flag colours are…','yellow and red',['green and white','blue and pink','orange and black'],'💛❤️']]},
+  {t:'Who Am I? Riddles', e:'❓', type:'quiz', qs:[
+    ['I have a trunk but I am not a tree. Who am I?','elephant',['giraffe','monkey','horse'],'🤔'],['I go up and down but never move. What am I?','stairs',['ball','kite','bird'],'🤔'],
+    ['I have hands but cannot clap. What am I?','clock',['chair','doll','tree'],'🤔'],['I am the king of the jungle. Who am I?','lion',['tiger','fox','bear'],'🤔'],
+    ['I give you milk and say "moo". Who am I?','cow',['goat','dog','hen'],'🤔'],['I shine at night and change my shape. Who am I?','moon',['sun','bulb','star'],'🤔'],
+    ['I have keys but open no locks. What am I?','keyboard',['door','car','box'],'🤔'],['I have a long neck and eat leaves from tall trees.','giraffe',['zebra','camel','deer'],'🤔']]},
+  {t:'Sports & Games', e:'🏏', type:'match', pairs:[['🏏 bat','cricket'],['🏸 shuttlecock','badminton'],['⚽ goal','football'],['♟️ king & queen','chess'],['🏑 stick','hockey'],['🎾 racket & ball','tennis']]},
+]},
+
+{ id:'art', name:'Art & Fun', emoji:'🎨', color:'#ffb703', tag:'Draw & play', lang:'en-IN', topics:[
+  {t:'Drawing Board', e:'🖌️', type:'draw'},
+  {t:'Memory Game', e:'🃏', type:'memory'},
+  {t:'Colour Mixing', e:'🧪', type:'quiz', qs:[
+    ['Red + Yellow = ?','🟠 Orange',['🟢 Green','🟣 Purple','🟤 Brown']],['Blue + Yellow = ?','🟢 Green',['🟠 Orange','🟣 Purple','⚫ Black']],
+    ['Red + Blue = ?','🟣 Purple',['🟢 Green','🟠 Orange','🟡 Yellow']],['Red + White = ?','🩷 Pink',['🟢 Green','🔵 Blue','⚫ Black']],
+    ['What colour is the sky on a sunny day?','🔵 Blue',['🟢 Green','🔴 Red','🟤 Brown']],['What colour is grass?','🟢 Green',['🔵 Blue','🟡 Yellow','⚫ Black']],
+    ['How many colours in a rainbow?','7',['3','5','10'],'🌈']]},
+]},
+];
+
+/* =========================================================
+   ROUTER & VIEWS
+   ========================================================= */
+const app = $('#app');
+function go(h){ location.hash=h; }
+window.addEventListener('hashchange', render);
+let keyHandler=null;
+
+function render(){
+  if(keyHandler){ document.removeEventListener('keydown',keyHandler); keyHandler=null; }
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  const parts = location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  window.scrollTo(0,0);
+  if(parts[0]==='s'){
+    const s = SUBJECTS.find(x=>x.id===parts[1]);
+    if(!s) return home();
+    if(parts[2]!=null && s.topics[+parts[2]]) return playTopic(s, +parts[2]);
+    return subjectView(s);
+  }
+  home();
+}
+
+function badgeList(){
+  return [[10,'🥉 Bronze'],[30,'🥈 Silver'],[60,'🥇 Gold'],[120,'🏆 Champion'],[250,'👑 Super Star']]
+    .map(([n,l])=>`<span class="badge ${stars>=n?'':'off'}" title="${n} stars">${l}</span>`).join('');
+}
+function home(){
+  const name = store.get('name','');
+  const hr = new Date().getHours();
+  const greet = hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  app.innerHTML = `
+    <div class="hello">
+      <div class="mascot">🐘</div>
+      <div>
+        <h1>${greet}${name?', '+esc(name):''}! 👋</h1>
+        <p>I'm <b>Gajju</b>. Pick a subject and let's play &amp; learn!</p>
+        <div class="badges">${badgeList()}</div>
+      </div>
+    </div>
+    <div class="grid">
+      ${SUBJECTS.map(s=>`<button class="subj" style="background:${s.color}" onclick="go('#/s/${s.id}')">
+        <span class="em">${s.emoji}</span>${s.name}<small>${s.tag}</small></button>`).join('')}
+    </div>
+    <button class="random" onclick="randomGame()">🎲 Surprise me!</button>`;
+  if(!name) askName();
+}
+function askName(){
+  const m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<div class="box"><div style="font-size:60px">🐘</div><h2 style="margin:0">Hi! I'm Gajju.</h2><p style="font-size:20px;margin:6px 0">What is your name?</p>
+    <input id="nm" maxlength="20" placeholder="Type your name" autocomplete="off"><button class="btn" id="nmok">Let's go! 🚀</button></div>`;
+  document.body.appendChild(m);
+  const ok=()=>{ const v=$('#nm').value.trim(); store.set('name', v||'Friend'); m.remove(); speak(`Hello ${v||'friend'}! Let's play and learn!`); home(); };
+  $('#nmok').onclick=ok; $('#nm').onkeydown=e=>{ if(e.key==='Enter') ok(); }; setTimeout(()=>$('#nm').focus(),50);
+}
+function randomGame(){ const s=pick(SUBJECTS.filter(s=>s.id!=='art')); go(`#/s/${s.id}/${rnd(0,s.topics.length-1)}`); }
+
+function subjectView(s){
+  app.innerHTML = `
+    <div class="titlebar"><button class="back" onclick="go('#/')">⬅ Home</button><h2>${s.emoji} ${s.name}</h2></div>
+    <div class="topics">
+      ${s.topics.map((t,i)=>`<button class="topic" style="--c:${s.color}" onclick="go('#/s/${s.id}/${i}')">
+        <span class="em">${t.e}</span><span><b>${t.t}</b><small>${typeLabel(t.type)}</small></span>
+        ${done[s.id+'/'+i]?'<span class="done-tick" title="Played">✅</span>':''}</button>`).join('')}
+    </div>`;
+}
+function typeLabel(t){ return {quiz:'Quiz',gen:'Endless practice',match:'Match the pairs',sort:'Sort it out',cards:'Letter cards + game',vocab:'Picture words',spell:'Spelling game',draw:'Free drawing',memory:'Flip & find'}[t]||''; }
+
+function frame(s,t,inner){
+  return `<div class="titlebar"><button class="back" onclick="go('#/s/${s.id}')">⬅ ${s.name}</button><h2>${t.e} ${t.t}</h2></div><div class="stage" id="stage">${inner}</div>`;
+}
+function markDone(s,i){ done[s.id+'/'+i]=1; store.set('done',done); }
+
+function playTopic(s,i){
+  const t=s.topics[i];
+  const builders = {
+    quiz: ()=> shuffle(t.qs).slice(0,8).map(([q,a,w,big])=>({q,a,opts:withWrongs(a,w),big,small:String(a).length>12})),
+    gen:  ()=> Array.from({length:10},()=>t.gen()),
+    sort: ()=> shuffle(t.items).slice(0,10).map(([item,bin])=>({q:'Where does this go?', big:item, a:t.bins[bin], opts:t.bins, fixed:true, small:true, say:item.replace(/^\S+\s/,'')})),
+    vocab:()=> shuffle(t.list).slice(0,8).map(([em,w,en])=> Math.random()<.6
+                 ? {q:`What is <b>${en}</b> in ${t.langName}?`, big:em, a:w, opts:withWrongs(w,t.list.map(x=>x[1])), sayAfter:w, say:`What is ${en} in ${t.langName}?`}
+                 : {q:`What does this word mean?`, big:w, a:`${em} ${en}`, opts:withWrongs(`${em} ${en}`, t.list.map(x=>`${x[0]} ${x[2]}`)), sayAfter:w, small:true})
+  };
+  if(t.type==='match') return matchGame(s,i,t);
+  if(t.type==='cards') return cardsView(s,i,t);
+  if(t.type==='spell') return spellGame(s,i,t);
+  if(t.type==='draw')  return drawPad(s,t);
+  if(t.type==='memory')return memoryGame(s,i,t);
+  quizGame(s,i,t,builders[t.type]);
+}
+
+/* ---------- QUIZ ENGINE (quiz, gen, sort, vocab) ---------- */
+function quizGame(s,i,t,build){
+  const qs=build(); let k=0, score=0, firstTry=true;
+  app.innerHTML=frame(s,t,'');
+  const st=$('#stage');
+  function show(){
+    const q=qs[k]; firstTry=true;
+    const optHtml=(q.fixed?q.opts:q.opts).map(o=>`<button class="opt" data-v="${esc(o)}" style="${q.small?'font-size:20px':''}">${esc(o)}</button>`).join('');
+    st.innerHTML=`<div class="progress"><div style="width:${k/qs.length*100}%"></div></div>
+      <div style="opacity:.6">Question ${k+1} of ${qs.length}</div>
+      <div class="q">${q.q}</div>
+      ${q.big?`<div class="big">${esc(q.big)}</div>`:''}${q.html||''}
+      <div><button class="speak" id="say">🔊 Listen</button></div>
+      <div class="opts">${optHtml}</div><div class="cheer" id="cheer"></div>`;
+    const lang = q.lang||s.lang;
+    const sayText = q.say || (q.q.replace(/<[^>]+>/g,' ') + (q.big && /[a-z]/i.test(q.big)?' '+q.big:''));
+    const isEn = !q.say && !/[ऀ-෿]/.test(sayText);
+    $('#say').onclick=()=>speak(sayText, isEn?'en-IN':(q.say&&!/[ऀ-෿]/.test(q.say)?'en-IN':lang));
+    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b));
+    if(q.keyboard){ keyHandler=e=>{ const v=e.key.toUpperCase(); const b=[...st.querySelectorAll('.opt')].find(x=>x.dataset.v===v); if(b) answer(b); else if(/^[A-Z]$/.test(v)) wrong(null); }; document.addEventListener('keydown',keyHandler); }
+  }
+  function wrong(b){ if(b){b.classList.add('bad'); b.disabled=true;} firstTry=false; beep(false); $('#cheer').textContent=pick(TRY); }
+  function answer(b){
+    const q=qs[k];
+    if(String(b.dataset.v)!==String(q.a)) return wrong(b);
+    b.classList.add('good'); beep(true); if(firstTry){score++; addStars(1);}
+    $('#cheer').textContent=pick(CHEERS);
+    st.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    if(q.sayAfter) speak(q.sayAfter, s.lang);
+    setTimeout(()=>{ if(!st.isConnected) return; k++; k<qs.length?show():finish(s,i,t,score,qs.length); }, q.sayAfter?1500:950);
+  }
+  show();
+}
+function finish(s,i,t,score,total){
+  if(!$('#stage')) return;
+  if(keyHandler){ document.removeEventListener('keydown',keyHandler); keyHandler=null; }
+  markDone(s,i);
+  const pct=score/total, em = pct>=.9?'🏆':pct>=.6?'🌟':'💪';
+  const msg = pct>=.9?'Fantastic!':pct>=.6?'Very good!':'Good try! Practice makes perfect!';
+  if(pct>=.6) confetti();
+  speak(`${msg} You got ${score} out of ${total} on the first try!`);
+  $('#stage').innerHTML=`<div class="endcard"><div class="big">${em}</div><h3>${msg}</h3>
+    <p style="font-size:22px">You got <b>${score}</b> of <b>${total}</b> right on the first try<br>and earned <b>${'⭐'.repeat(Math.min(score,10))||'—'}</b></p>
+    <div class="row"><button class="btn" onclick="render()">🔁 Play again</button>
+    <button class="btn alt" onclick="go('#/s/${s.id}')">📚 More topics</button></div></div>`;
+}
+
+/* ---------- MATCH ---------- */
+function matchGame(s,i,t){
+  const pairs=shuffle(t.pairs).slice(0,5); let sel=null, left=pairs.length;
+  app.innerHTML=frame(s,t,`<div class="q">Tap one on the left, then its partner on the right 👉</div>
+    <div class="match">${(()=>{const R=shuffle(pairs.map((p,j)=>[p[1],j])); return pairs.map((p,j)=>`<button data-side="L" data-id="${j}">${esc(p[0])}</button><button data-side="R" data-id="${R[j][1]}">${esc(R[j][0])}</button>`).join('');})()}</div>
+    <div class="cheer" id="cheer"></div>`);
+  let mistakes=0;
+  $('#stage').querySelectorAll('.match button').forEach(b=>b.onclick=()=>{
+    const txt=b.textContent; speak(txt, /[ऀ-෿]/.test(txt)?s.lang:'en-IN');
+    if(!sel || sel.dataset.side===b.dataset.side){ if(sel) sel.classList.remove('sel'); sel=b; b.classList.add('sel'); return; }
+    if(sel.dataset.id===b.dataset.id){ [sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok')}); beep(true); addStars(1); $('#cheer').textContent=pick(CHEERS); left--;
+      if(!left) setTimeout(()=>$('#stage')&&finish(s,i,t,Math.max(0,pairs.length-mistakes),pairs.length),700); }
+    else { const a=sel; [a,b].forEach(x=>{x.classList.remove('sel');x.classList.add('no')}); setTimeout(()=>[a,b].forEach(x=>x.classList.remove('no')),450); beep(false); mistakes++; $('#cheer').textContent=pick(TRY); }
+    sel=null;
+  });
+}
+
+/* ---------- LETTER CARDS ---------- */
+function cardsView(s,i,t){
+  app.innerHTML=frame(s,t,`<div class="q">Tap a letter to hear it 👂</div>
+    <div class="cards">${t.cards.map(([c,r])=>`<button class="lcard" data-c="${c}">${c}<small>${r}</small></button>`).join('')}</div>
+    <div class="row"><button class="btn" id="letterQuiz">🎯 Play letter game</button></div>`);
+  $('#stage').querySelectorAll('.lcard').forEach(b=>b.onclick=()=>{ b.classList.add('pop'); setTimeout(()=>b.classList.remove('pop'),250); speak(b.dataset.c, s.lang); });
+  $('#letterQuiz').onclick=()=> quizGame(s,i,t,()=>shuffle(t.cards).slice(0,8).map(([c,r])=>({q:`Which letter says “<b>${r}</b>”?`, a:c, opts:withWrongs(c,t.cards.map(x=>x[0])), sayAfter:c, say:r})));
+}
+
+/* ---------- SPELLING ---------- */
+function spellGame(s,i,t){
+  const list=shuffle(t.words).slice(0,6); let k=0, score=0;
+  app.innerHTML=frame(s,t,''); const st=$('#stage');
+  function show(){
+    const [w,em]=list[k]; let pos=0, miss=false;
+    const letters=shuffle(w.split('').map((c,j)=>({c,j})));
+    st.innerHTML=`<div class="progress"><div style="width:${k/list.length*100}%"></div></div>
+      <div class="q">Spell the word! 🔤</div><div class="big">${em}</div>
+      <button class="speak" id="say">🔊 Listen</button>
+      <div class="spell-slots">${w.split('').map(()=>'<div class="slot"></div>').join('')}</div>
+      <div class="tiles">${letters.map(l=>`<button class="tile">${l.c}</button>`).join('')}</div><div class="cheer" id="cheer"></div>`;
+    $('#say').onclick=()=>speak(w.toLowerCase()); speak(w.toLowerCase());
+    st.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+      if(b.textContent===w[pos]){ st.querySelectorAll('.slot')[pos].textContent=w[pos]; b.classList.add('used'); pos++;
+        if(pos===w.length){ beep(true); if(!miss){score++;addStars(1);} $('#cheer').textContent=pick(CHEERS); speak(w.split('').join(', ')+'. '+w.toLowerCase());
+          setTimeout(()=>{ if(!st.isConnected) return; k++; k<list.length?show():finish(s,i,t,score,list.length)},1800); } }
+      else { miss=true; b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'),400); beep(false); }
+    });
+  }
+  show();
+}
+
+/* ---------- MEMORY ---------- */
+function memoryGame(s,i,t){
+  const set=shuffle(['🐘','🦚','🥭','🌻','🚂','🪁','🐟','🍦','🦋','🐢']).slice(0,6);
+  const deck=shuffle([...set,...set]); let open=[], found=0, moves=0, lock=false;
+  app.innerHTML=frame(s,t,`<div class="q">Find the matching pairs! 🃏</div><div style="font-size:20px">Moves: <b id="mv">0</b></div>
+    <div class="mem">${deck.map((e,j)=>`<button class="mcard" data-e="${e}" data-j="${j}"><span>${e}</span></button>`).join('')}</div>`);
+  $('#stage').querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{
+    if(lock||b.classList.contains('open')||b.classList.contains('ok')) return;
+    b.classList.add('open'); open.push(b);
+    if(open.length===2){ moves++; $('#mv').textContent=moves; const [a,c]=open;
+      if(a.dataset.e===c.dataset.e){ a.classList.add('ok'); c.classList.add('ok'); open=[]; beep(true); found++; addStars(1);
+        if(found===set.length) setTimeout(()=>$('#stage')&&finish(s,i,t,Math.max(1,set.length-Math.max(0,moves-set.length*2)),set.length),600); }
+      else { lock=true; setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');open=[];lock=false;},800); }
+    }
+  });
+}
+
+/* ---------- DRAWING ---------- */
+function drawPad(s,t){
+  const colors=['#2b2d42','#ff5d73','#ff7b54','#ffc93c','#2ec27e','#4cc9f0','#4361ee','#7209b7','#8d5524','#ffffff'];
+  app.innerHTML=frame(s,t,`<div class="drawbar">${colors.map((c,j)=>`<button class="sw ${j?'':'on'}" data-c="${c}" style="background:${c}"></button>`).join('')}
+    <button class="tool" data-s="4">✏️ thin</button><button class="tool" data-s="10">🖍️ thick</button><button class="tool" data-s="24">🖌️ fat</button>
+    <button class="tool" id="rb">🌈 rainbow</button><button class="tool" id="clr">🧽 clear</button><button class="tool" id="sv">💾 save</button></div>
+    <canvas id="pad"></canvas>`);
+  const cv=$('#pad'), cx=cv.getContext('2d'); let col=colors[0], size=10, rainbow=false, hue=0, drawing=false, last=null;
+  function fit(){ const r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; cx.setTransform(d,0,0,d,0,0); cx.fillStyle='#fff'; cx.fillRect(0,0,r.width,r.height); cx.lineCap=cx.lineJoin='round'; }
+  fit();
+  const p=e=>{const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}};
+  cv.onpointerdown=e=>{drawing=true; last=p(e); cv.setPointerCapture(e.pointerId); line(last,last);};
+  cv.onpointermove=e=>{ if(!drawing) return; const n=p(e); line(last,n); last=n; };
+  cv.onpointerup=cv.onpointercancel=()=>drawing=false;
+  function line(a,b){ cx.strokeStyle=rainbow?`hsl(${hue=(hue+4)%360},90%,55%)`:col; cx.lineWidth=size; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x+.01,b.y); cx.stroke(); }
+  $('#stage').querySelectorAll('.sw').forEach(b=>b.onclick=()=>{ $('#stage').querySelectorAll('.sw').forEach(x=>x.classList.remove('on')); b.classList.add('on'); col=b.dataset.c; rainbow=false; });
+  $('#stage').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>size=+b.dataset.s);
+  $('#rb').onclick=()=>rainbow=true;
+  $('#clr').onclick=fit;
+  $('#sv').onclick=()=>{ const a=document.createElement('a'); a.download='my-drawing.png'; a.href=cv.toDataURL('image/png'); a.click(); addStars(2); confetti(); };
+}
+
+/* ---------- START ---------- */
+$('#stars').textContent='⭐ '+stars; $('#soundBtn').textContent=soundOn?'🔊':'🔇';
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged=()=>{};
+render();
+</script>
+</body>
+</html>
